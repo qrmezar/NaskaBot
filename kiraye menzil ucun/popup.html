@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Mənzil Botu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 260px; font-family: 'Segoe UI', Arial, sans-serif; background: #0f2419; color: #e8f5e9; }
+    .header { background: #1a3c2a; padding: 10px; border-bottom: 2px solid #2d6a4f; text-align: center; }
+    .header h1 { font-size: 13px; color: #69d99a; }
+    .header p { font-size: 10px; color: #90b8a0; margin-top: 2px; }
+    .status-badge { margin: 8px 10px 0; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; text-align: center; background: #1e4d35; color: #69d99a; border: 1px solid #2d6a4f; }
+    .status-badge.running { background: #1a4a2e; color: #4ade80; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+    .section { padding: 8px 10px 0; }
+    .section-title { font-size: 9px; color: #6b9e82; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .btn-row { padding: 8px 10px; display: flex; gap: 6px; }
+    .btn { flex: 1; padding: 8px; border: none; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .btn-now { background: #2d6a4f; color: white; }
+    .btn-now:hover:not(:disabled) { background: #3a8a65; }
+    .btn-stop { background: #6e1e1e; color: #f5a0a0; }
+    .btn-stop:hover:not(:disabled) { background: #8a2525; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🏠 Elnurun Mənzil Botu</h1>
+    <p>by Elnur</p>
+  </div>
+
+  <div class="status-badge" id="statusBadge">⏸ Gözləmə rejimi</div>
+
+  <div class="section">
+    <div class="section-title">Sıra № (1-100)</div>
+  </div>
+  <div style="padding: 0 10px 8px;">
+    <input id="rowInput" type="number" min="1" max="100" value="5" style="
+      width: 100%; padding: 6px; border-radius: 6px;
+      border: 2px solid #2d6a4f; background: #162e1f;
+      color: #69d99a; font-size: 13px; font-weight: bold;
+      text-align: center; outline: none;
+    "/>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Ödəniş aralığı (boş = filtr yoxdur)</div>
+  </div>
+  <div style="padding: 0 10px 8px; display:flex; gap:6px; align-items:center;">
+    <input id="filterMin" type="number" placeholder="Min" style="
+      width: 50%; padding: 6px; border-radius: 6px;
+      border: 2px solid #2d6a4f; background: #162e1f;
+      color: #69d99a; font-size: 13px; font-weight: bold;
+      text-align: center; outline: none;
+    "/>
+    <span style="color:#6b9e82; font-size:12px;">—</span>
+    <input id="filterMax" type="number" placeholder="Max" style="
+      width: 50%; padding: 6px; border-radius: 6px;
+      border: 2px solid #2d6a4f; background: #162e1f;
+      color: #69d99a; font-size: 13px; font-weight: bold;
+      text-align: center; outline: none;
+    "/>
+  </div>
+
+
+  <div class="btn-row">
+    <button class="btn btn-now" id="btnNow">▶ Başlat</button>
+    <button class="btn btn-stop" id="btnStop" disabled>⏹ Dayandır</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
